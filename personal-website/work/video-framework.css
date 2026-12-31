@@ -1,0 +1,37 @@
+/* Video framework case study */
+.vf-hero { display: grid; grid-template-columns: 1fr 280px; gap: 56px; align-items: center; }
+.vf-hero .video-phone { width: 280px; }
+.vf-scenes { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; }
+.vf-scene { margin: 0; }
+.vf-scene img { display: block; width: 100%; aspect-ratio: 9 / 12.5; object-fit: cover; border-radius: 14px; border: 1px solid var(--line); background: #ddd; }
+.vf-scene figcaption { margin-top: 8px; font-size: 13px; color: var(--muted); }
+.vf-scene figcaption b { display: block; color: var(--ink); font-size: 13px; }
+.vf-scene figcaption span { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); font-weight: 600; }
+
+.vf-pipe { grid-template-columns: repeat(6, 1fr); }
+
+.vf-swatches { display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; margin-bottom: 28px; }
+.vf-sw { border: 1px solid var(--line); border-radius: 14px; overflow: hidden; background: var(--surface); }
+.vf-sw i { display: block; height: 64px; }
+.vf-sw b { display: block; padding: 10px 12px 0; font-size: 13px; }
+.vf-sw small { display: block; padding: 0 12px 10px; font-size: 12px; color: var(--muted); }
+.vf-type { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.vf-type > div { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; }
+.vf-type .a { font-family: Georgia, "Playfair Display", serif; font-weight: 700; font-size: 34px; line-height: 1.1;
+  background: linear-gradient(180deg, #e3c478, #c39a47 55%, #8a6428); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.vf-type .b { font-weight: 700; letter-spacing: .28em; font-size: 13px; text-transform: uppercase; }
+.vf-type .c { font-family: Georgia, serif; font-style: italic; font-size: 26px; color: #8a6428; }
+.vf-type p { font-size: 13px; color: var(--muted); margin-top: 10px; }
+
+.vf-tree { background: #17130e; color: #f3e7cc; border-radius: var(--radius); padding: 22px 24px; font: 13.5px/1.7 ui-monospace, SFMono-Regular, Menlo, monospace; overflow-x: auto; }
+.vf-tree .d { color: #8f7d57; }
+.vf-tree b { color: #e3c478; font-weight: 600; }
+
+@media (max-width: 900px) {
+  .vf-hero { grid-template-columns: 1fr; }
+  .vf-hero .video-phone { margin: 0 auto; width: 240px; }
+  .vf-scenes { grid-template-columns: repeat(2, 1fr); }
+  .vf-pipe { grid-template-columns: 1fr; }
+  .vf-swatches { grid-template-columns: repeat(3, 1fr); }
+  .vf-type { grid-template-columns: 1fr; }
+}

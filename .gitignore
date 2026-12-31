@@ -1,0 +1,19 @@
+# Everything is ignored unless it is listed here, so new files stay local by default.
+/*
+!/.gitignore
+!/README.md
+!/personal-website/
+!/resume/
+!/linkedin-banner/
+
+# Deploy copies
+/personal-website/netlify-upload/
+/personal-website/netlify-upload.zip
+
+# Local only
+/personal-website/google*.html
+/linkedin-banner/old-banner-screenshot.png
+.DS_Store
+.env*
+*.pem
+*.key

@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Case study: Twin Protocol, a platform for AI digital twins · Kuldeep Jain</title>
+  <meta name="description" content="Product demos and decisions from Twin Protocol: creating AI digital twins, chatting with them, HD video avatars, embeddable agents and an AI video studio." />
+  <link rel="canonical" href="https://kuldeep-jain.netlify.app/work/twin-protocol.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Kuldeep Jain" />
+  <meta property="og:title" content="Case study: Twin Protocol, a platform for AI digital twins · Kuldeep Jain" />
+  <meta property="og:description" content="Product demos and decisions from Twin Protocol: creating AI digital twins, chatting with them, HD video avatars, embeddable agents and an AI video studio." />
+  <meta property="og:url" content="https://kuldeep-jain.netlify.app/work/twin-protocol.html" />
+  <meta property="og:image" content="https://kuldeep-jain.netlify.app/media/share.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Kuldeep Jain, Technical Product Manager" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../styles.css" />
+  <link rel="stylesheet" href="case.css" />
+  <script>
+    (function () {
+      var saved = localStorage.getItem("theme");
+      var dark = saved ? saved === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+      document.documentElement.setAttribute("data-theme", dark ? "dark" : "light");
+    })();
+  </script>
+</head>
+<body>
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a href="../index.html" class="logo">Kuldeep Jain</a>
+      <nav>
+        <a href="../index.html#impact">Impact</a>
+        <a href="../index.html#work">Work</a>
+        <a href="../index.html#skills">Skills</a>
+        <a href="../index.html#contact" class="nav-cta">Contact</a>
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch light or dark theme">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="wrap case-hero">
+      <a href="../index.html#work" class="back-link">← Back to all work</a>
+      <p class="eyebrow">Case study · GenAI · 0→1</p>
+      <h1>Twin Protocol: AI <em>digital twins</em> that people can build, talk to and earn from.</h1>
+      <p class="lede">
+        A platform for creating personalised AI personas, each with its own knowledge, cloned voice and video avatar, then chatting with them,
+        embedding them on other websites and turning them into video. I was the product manager from the first release to a paying B2B client base.
+      </p>
+      <div class="case-meta">
+        <div><span>Role</span><strong>Product Manager, VDOIT</strong></div>
+        <div><span>Timeline</span><strong>Nov 2023 – Mar 2025</strong></div>
+        <div><span>Platforms</span><strong>Web app, admin, SDK</strong></div>
+        <div><span>Stack</span><strong>GPT-3.5 + GPT-4, RAG</strong></div>
+      </div>
+      <div class="outcomes">
+        <div class="reveal"><strong class="num">$77.29K</strong><span>fiat revenue</span></div>
+        <div class="reveal"><strong class="num">30</strong><span>B2B clients, 20 active</span></div>
+        <div class="reveal"><strong class="num">7,000</strong><span>users</span></div>
+        <div class="reveal"><strong class="num">102</strong><span>twins deployed</span></div>
+      </div>
+    </section>
+
+    <!-- Demos -->
+    <section class="section">
+      <div class="wrap">
+        <p class="kicker">The product, in four short demos</p>
+        <h2 class="section-title">From an empty profile to a twin that talks, sells and makes videos</h2>
+
+        <div class="demo reveal">
+          <div class="demo-video">
+            <div class="chrome"><i></i><i></i><i></i><span>Admin · Create a twin</span></div>
+            <div class="video-wrap preview">
+              <video src="../media/twin/twin-create.mp4" poster="../media/twin/twin-create.jpg" muted loop playsinline preload="none" data-inview aria-label="Demo: Create a twin"></video>
+              <button class="video-cover" type="button" aria-label="Play the create a twin demo with sound (1:12)">
+                <span class="play-btn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.2-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg></span>
+                <span class="cover-meta"><strong>Watch the demo</strong><span>1:12 · sound on</span></span>
+              </button>
+            </div>
+          </div>
+          <div class="demo-text">
+            <span class="step">01 · Create</span>
+            <h3>A twin in five steps, no engineer needed</h3>
+            <p>An admin sets up a twin through a guided stepper, then it goes live for users to chat with.</p>
+            <ul>
+              <li>Details: name, profession and a persona description</li>
+              <li>Avatar, plus a cloned voice from a few audio samples</li>
+              <li>Topics and uploaded documents that become its knowledge</li>
+              <li>Pricing: subscription plans and free questions per day</li>
+            </ul>
+            <p class="why"><b>Why:</b> a guided flow with a completion bar lets a client's own team set up a twin, without our help.</p>
+          </div>
+        </div>
+
+        <div class="demo flip reveal">
+          <div class="demo-video">
+            <div class="chrome"><i></i><i></i><i></i><span>Web app · Chat</span></div>
+            <div class="video-wrap preview">
+              <video src="../media/twin/twin-chat.mp4" poster="../media/twin/twin-chat.jpg" muted loop playsinline preload="none" data-inview aria-label="Demo: Chat in voice and German"></video>
+              <button class="video-cover" type="button" aria-label="Play the chat in voice and german demo with sound (0:58)">
+                <span class="play-btn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.2-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg></span>
+                <span class="cover-meta"><strong>Watch the demo</strong><span>0:58 · sound on</span></span>
+              </button>
+            </div>
+          </div>
+          <div class="demo-text">
+            <span class="step">02 · Chat</span>
+            <h3>Talk to a twin in its own voice and your language</h3>
+            <p>Users browse twins, ask questions and hear answers in the twin's cloned voice. The answers come from the twin's own documents, not the open web.</p>
+            <ul>
+              <li>Switch the reply language mid-chat (shown here: English to German)</li>
+              <li>Suggested questions, word limits and chat history</li>
+              <li>Each question costs points, so usage maps to revenue</li>
+            </ul>
+            <p class="why"><b>Why:</b> charging per question tied what users valued directly to what it cost us to answer.</p>
+          </div>
+        </div>
+
+        <div class="demo reveal">
+          <div class="demo-video">
+            <div class="chrome"><i></i><i></i><i></i><span>HD avatar · Embedded agent</span></div>
+            <div class="video-wrap preview">
+              <video src="../media/twin/twin-hd-agent.mp4" poster="../media/twin/twin-hd-agent.jpg" muted loop playsinline preload="none" data-inview aria-label="Demo: HD avatar and embedded agent"></video>
+              <button class="video-cover" type="button" aria-label="Play the hd avatar and embedded agent demo with sound (0:58)">
+                <span class="play-btn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.2-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg></span>
+                <span class="cover-meta"><strong>Watch the demo</strong><span>0:58 · sound on</span></span>
+              </button>
+            </div>
+          </div>
+          <div class="demo-text">
+            <span class="step">03 · Face to face</span>
+            <h3>An HD video avatar, embeddable on any website</h3>
+            <p>Twins can answer as a live, talking video avatar. The same twin can be dropped onto a client's own site as a widget, with a voice and chat panel.</p>
+            <ul>
+              <li>Video chat with an HD avatar inside the app</li>
+              <li>A copy-paste embed for client websites, as a widget or a frame</li>
+              <li>Per-agent greetings and a choice of LLM</li>
+            </ul>
+            <p class="why"><b>Why:</b> B2B clients wanted the twin where their customers already were, on their own site, not only inside our app.</p>
+          </div>
+        </div>
+
+        <div class="demo flip reveal">
+          <div class="demo-video">
+            <div class="chrome"><i></i><i></i><i></i><span>Web app · Twin Studio</span></div>
+            <div class="video-wrap preview">
+              <video src="../media/twin/twin-studio.mp4" poster="../media/twin/twin-studio.jpg" muted loop playsinline preload="none" data-inview aria-label="Demo: Twin Studio"></video>
+              <button class="video-cover" type="button" aria-label="Play the twin studio demo with sound (1:00)">
+                <span class="play-btn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.2-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg></span>
+                <span class="cover-meta"><strong>Watch the demo</strong><span>1:00 · sound on</span></span>
+              </button>
+            </div>
+          </div>
+          <div class="demo-text">
+            <span class="step">04 · Studio</span>
+            <h3>Turn a script into a video of the twin</h3>
+            <p>Twin Studio writes or takes a script and generates a video of the twin speaking it, in standard or HD, with a branded background.</p>
+            <ul>
+              <li>Generate a script with the twin's help, or paste your own</li>
+              <li>Pay in points, then download or save to a collection</li>
+              <li>Unsaved videos are deleted after 24 hours</li>
+            </ul>
+            <p class="why"><b>Why:</b> a twin that only chats waits for visitors. Video let creators take their twin out to social media.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- How it works -->
+    <section class="section">
+      <div class="wrap">
+        <p class="kicker">How a reply is made</p>
+        <h2 class="section-title">Two models, one answer, 35% lower LLM cost</h2>
+        <div class="pipeline">
+          <div class="pipe"><span>Input</span><h4>User question</h4><p>Typed or spoken, in any supported language.</p></div>
+          <div class="pipe"><span>Retrieve</span><h4>RAG over the twin's docs</h4><p>Finds the relevant parts of what the twin was trained on.</p></div>
+          <div class="pipe hl"><span>Layer 1 · GPT-3.5</span><h4>Consolidate context</h4><p>Cheaply condenses history and retrieved text into a tight prompt.</p></div>
+          <div class="pipe hl"><span>Layer 2 · GPT-4</span><h4>Generate the reply</h4><p>The stronger model only sees the short, clean prompt.</p></div>
+          <div class="pipe"><span>Output</span><h4>Voice and avatar</h4><p>Cloned voice and video avatar from specialist vendors.</p></div>
+        </div>
+        <p class="pipe-note"><b>The decision:</b> sending everything straight to GPT-4 was the cost problem. Letting a cheaper model do the summarising cut LLM spend by 35% without a drop in answer quality.</p>
+      </div>
+    </section>
+
+    <!-- Decisions -->
+    <section class="section">
+      <div class="wrap">
+        <p class="kicker">Key decisions</p>
+        <h2 class="section-title">What I chose, and what it cost</h2>
+        <div class="decisions">
+          <div class="decision">
+            <div class="n">01</div>
+            <div>
+              <h3>Points, not a flat fee</h3>
+              <p>Chat questions, Studio videos and premium twins all spend the same points, with fiat (Stripe) and crypto ways to top up. One currency made pricing new features easy.</p>
+              <p class="tradeoff">Trade-off: points are harder to explain than a monthly plan, so each twin also got free daily questions and optional subscriptions.</p>
+            </div>
+          </div>
+          <div class="decision">
+            <div class="n">02</div>
+            <div>
+              <h3>Buy the voice and video, build the product</h3>
+              <p>I ran evaluations across 10+ vendors (ElevenLabs, D-ID, HeyGen, OpenAI, Llama, IPFS) on cost, quality and reliability, instead of building voice and avatar models in-house.</p>
+              <p class="tradeoff">Trade-off: less control over quality and pricing, so the evaluations weighed reliability as heavily as cost.</p>
+            </div>
+          </div>
+          <div class="decision">
+            <div class="n">03</div>
+            <div>
+              <h3>Ship the twin outside our app</h3>
+              <p>An SDK with full API docs, white-labelling and an embeddable agent let B2B clients put twins on their own products.</p>
+              <p class="tradeoff">Trade-off: every embed is a support surface, so the SDK docs had to be complete before launch, not after.</p>
+            </div>
+          </div>
+          <div class="decision">
+            <div class="n">04</div>
+            <div>
+              <h3>Build the release process alongside the product</h3>
+              <p>There was no QA or release process when I joined. I set up dev, staging and production releases with UAT, and load-tested with JMeter to write AWS scaling requirements for 500–700 concurrent users.</p>
+              <p class="tradeoff">Trade-off: slower early releases, in exchange for client demos that didn't break.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- My role -->
+    <section class="section">
+      <div class="wrap">
+        <p class="kicker">My role</p>
+        <h2 class="section-title">What I owned</h2>
+        <div class="prose">
+          <ul>
+            <li>Product scope and roadmap: twin creation, chat, HD avatars, Studio, SDK and white-label</li>
+            <li>The two-layer AI pipeline design with engineering, and the 35% LLM cost reduction</li>
+            <li>Vendor evaluation and selection across voice, avatar, model and storage providers</li>
+            <li>Monetisation: points, subscriptions and dual payments (Stripe and crypto)</li>
+            <li>Release, UAT and load-testing process, from first release to production</li>
+          </ul>
+        </div>
+        <p class="disclaimer">Demo clips are trimmed from product walkthroughs. Twin Protocol is a VDOIT Technologies product; twins shown include public-domain characters and real people's twins used with the platform.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap footer">
+    <span>© <span id="year"></span> Kuldeep Jain</span>
+    <a href="../index.html">Back to portfolio ↑</a>
+  </footer>
+
+  <script src="../script.js"></script>
+</body>
+</html>

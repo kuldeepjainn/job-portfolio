@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Case study: A repeatable framework for AI video ads · Kuldeep Jain</title>
+  <meta name="description" content="How I turned a one-off real-estate video ad into a repeatable framework: a scene grammar, a design language and a Claude skill that builds similar videos from a brief." />
+  <link rel="canonical" href="https://kuldeep-jain.netlify.app/work/video-framework.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Kuldeep Jain" />
+  <meta property="og:title" content="Case study: A repeatable framework for AI video ads · Kuldeep Jain" />
+  <meta property="og:description" content="How I turned a one-off real-estate video ad into a repeatable framework: a scene grammar, a design language and a Claude skill that builds similar videos from a brief." />
+  <meta property="og:url" content="https://kuldeep-jain.netlify.app/work/video-framework.html" />
+  <meta property="og:image" content="https://kuldeep-jain.netlify.app/media/share.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Kuldeep Jain, Technical Product Manager" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../styles.css" />
+  <link rel="stylesheet" href="case.css" />
+  <link rel="stylesheet" href="video-framework.css" />
+  <script>
+    (function () {
+      var saved = localStorage.getItem("theme");
+      var dark = saved ? saved === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+      document.documentElement.setAttribute("data-theme", dark ? "dark" : "light");
+    })();
+  </script>
+</head>
+<body>
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a href="../index.html" class="logo">Kuldeep Jain</a>
+      <nav>
+        <a href="../index.html#impact">Impact</a>
+        <a href="../index.html#work">Work</a>
+        <a href="../index.html#skills">Skills</a>
+        <a href="../index.html#contact" class="nav-cta">Contact</a>
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch light or dark theme">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="wrap case-hero">
+      <a href="../index.html#work" class="back-link">← Back to all work</a>
+      <div class="vf-hero">
+        <div>
+          <p class="eyebrow">Case study · AI video · Process design</p>
+          <h1>From one promo video to a <em>repeatable framework</em> that makes the next one.</h1>
+          <p class="lede">
+            At Star Estate I made a 50-second vertical ad for a commercial project launch with AI, then decoded it frame by frame into a scene grammar and a design language.
+            I wrapped both in a Claude skill and a workflow for the creative team, so they produce video ads, image creatives and posts 4x faster, in one consistent style.
+          </p>
+          <div class="case-meta">
+            <div><span>Role</span><strong>Technical Product Manager, Star Estate</strong></div>
+            <div><span>Format</span><strong>9:16 · 1080×1920 · 24 fps</strong></div>
+            <div><span>Length</span><strong>50 s, 12 cuts, 10 scenes</strong></div>
+            <div><span>Built with</span><strong>AI video, HTML cards, ffmpeg, Claude</strong></div>
+          </div>
+        </div>
+        <div class="video-phone">
+          <div class="video-wrap">
+            <video src="../media/line-avenue-ad.mp4" poster="../media/line-avenue-ad-poster.jpg" playsinline preload="none" aria-label="The 50-second ad this framework was decoded from"></video>
+            <button class="video-cover" type="button" aria-label="Play the ad (50 seconds)">
+              <img src="../media/line-avenue-ad-poster.jpg" alt="" />
+              <span class="play-btn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.2-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg></span>
+              <span class="cover-meta"><strong>Watch the ad</strong><span>0:50 · sound on</span></span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Problem -->
+    <section class="section">
+      <div class="wrap">
+        <p class="kicker">The problem</p>
+        <h2 class="section-title">Every creative started from a blank page, so output was slow and uneven</h2>
+        <div class="prose">
+          <p class="big">Sales and marketing needed video ads, image creatives and social posts for every project launch, offer and event. The creative team made each one from scratch: new script, new look, new edit.</p>
+          <p>The result was uneven quality and slow turnaround. I treated it as a product problem: find the pattern in an ad that worked, write it down, and build a flow the creative team can run themselves. That flow made them 4x faster.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Decoded -->
+    <section class="section">
+      <div class="wrap">
+        <p class="kicker">Decoding the ad</p>
+        <h2 class="section-title">Ten scenes, one rule: a person, then a fact, then a person</h2>
+        <div class="vf-scenes">
+          <figure class="vf-scene reveal"><img src="../media/video-framework/s01.jpg" alt="Scene 01: Hook" loading="lazy" /><figcaption><span>01 · 0–6 s</span><b>Hook</b>Presenter welcomes viewers in the project lobby, CTA bar already on screen.</figcaption></figure>
+          <figure class="vf-scene reveal"><img src="../media/video-framework/s02.jpg" alt="Scene 02: Hero reveal" loading="lazy" /><figcaption><span>02 · 9–12 s</span><b>Hero reveal</b>Cut to the aerial render, tagged “Artistic impression”.</figcaption></figure>
+          <figure class="vf-scene reveal"><img src="../media/video-framework/s03.jpg" alt="Scene 03: Location" loading="lazy" /><figcaption><span>03 · 12.5–15 s</span><b>Location</b>Map card: road, metro and landmarks as callouts.</figcaption></figure>
+          <figure class="vf-scene reveal"><img src="../media/video-framework/s04.jpg" alt="Scene 04: Frontage" loading="lazy" /><figcaption><span>04 · 15–16 s</span><b>Frontage</b>Street-level render of the retail frontage.</figcaption></figure>
+          <figure class="vf-scene reveal"><img src="../media/video-framework/s05.jpg" alt="Scene 05: Brand proof" loading="lazy" /><figcaption><span>05 · 16–22 s</span><b>Brand proof</b>Anchor brands swap every two seconds.</figcaption></figure>
+          <figure class="vf-scene reveal"><img src="../media/video-framework/s06.jpg" alt="Scene 06: Scale" loading="lazy" /><figcaption><span>06 · 22.5–25 s</span><b>Scale</b>100+ logos in one grid.</figcaption></figure>
+          <figure class="vf-scene reveal"><img src="../media/video-framework/s07.jpg" alt="Scene 07: Bridge" loading="lazy" /><figcaption><span>07 · 25–29 s</span><b>Bridge</b>Presenter walks the atrium to reset attention.</figcaption></figure>
+          <figure class="vf-scene reveal"><img src="../media/video-framework/s08.jpg" alt="Scene 08: Offer" loading="lazy" /><figcaption><span>08 · 31–35 s</span><b>Offer</b>Two stacked cards and a split progress bar.</figcaption></figure>
+          <figure class="vf-scene reveal"><img src="../media/video-framework/s09.jpg" alt="Scene 09: Perks" loading="lazy" /><figcaption><span>09 · 35–39 s</span><b>Perks</b>Presenter seated with brochure, perk chips.</figcaption></figure>
+          <figure class="vf-scene reveal"><img src="../media/video-framework/s10.jpg" alt="Scene 10: Invite" loading="lazy" /><figcaption><span>10 · 41–50 s</span><b>Invite</b>Invitation card builds line by line.</figcaption></figure>
+        </div>
+        <p class="pipe-note"><b>What I found:</b> the ad never lets a card scene run long without the presenter, and never lets the presenter talk for more than a few seconds without a visual change. A call bar and legal footer stay on screen throughout. That rhythm is the framework.</p>
+      </div>
+    </section>
+
+    <!-- Framework -->
+    <section class="section">
+      <div class="wrap">
+        <p class="kicker">The production framework</p>
+        <h2 class="section-title">Brief in, finished vertical video out, in six steps</h2>
+        <div class="pipeline vf-pipe">
+          <div class="pipe"><span>1 · Brief</span><h4>Collect the facts</h4><p>Project, selling points, offer, event, contact, RERA and disclaimers. Missing legal lines stop the run.</p></div>
+          <div class="pipe"><span>2 · Script</span><h4>Voiceover first</h4><p>About 120 words, one idea per sentence. Scenes follow the script.</p></div>
+          <div class="pipe"><span>3 · Storyboard</span><h4>Eight-block grammar</h4><p>Hook, reveal, location, proof, bridge, offer, perks, invite.</p></div>
+          <div class="pipe hl"><span>4 · Presenter</span><h4>AI clips, one character</h4><p>Same face, outfit and light in every shot, using a reference image.</p></div>
+          <div class="pipe hl"><span>5 · Cards</span><h4>HTML overlay templates</h4><p>Fixed fonts, colours and shapes. Only the text changes per project.</p></div>
+          <div class="pipe"><span>6 · Assemble</span><h4>ffmpeg + QA</h4><p>Concat, CTA bar, footer, voice and ducked music, then a checklist.</p></div>
+        </div>
+        <p class="pipe-note"><b>The decision:</b> I split the work so AI does what it is good at (a consistent presenter, atmosphere) while the facts (numbers, logos, dates, RERA) come from templates and the brief. That keeps every claim in the video traceable and stops AI from inventing details.</p>
+      </div>
+    </section>
+
+    <!-- Design language -->
+    <section class="section">
+      <div class="wrap">
+        <p class="kicker">The design language</p>
+        <h2 class="section-title">“Gold &amp; Cream”: restraint reads as premium</h2>
+        <div class="vf-swatches">
+          <div class="vf-sw"><i style="background:linear-gradient(180deg,#e3c478,#8a6428)"></i><b>Gold gradient</b><small>Headlines, numbers</small></div>
+          <div class="vf-sw"><i style="background:#f6f0e4"></i><b>Cream</b><small>Cards, map</small></div>
+          <div class="vf-sw"><i style="background:#e8dcc4"></i><b>Cream edge</b><small>Card gradient</small></div>
+          <div class="vf-sw"><i style="background:#2a1d12"></i><b>Espresso</b><small>CTA bar, body</small></div>
+          <div class="vf-sw"><i style="background:#1f2f5e"></i><b>Navy</b><small>Metro line only</small></div>
+          <div class="vf-sw"><i style="background:#6b1f2a"></i><b>Burgundy</b><small>Presenter wardrobe</small></div>
+        </div>
+        <div class="vf-type">
+          <div><div class="a">Festive Fortune</div><p>Playfair Display, bold, gold gradient: headlines and numbers.</p></div>
+          <div><div class="b">Call / WhatsApp</div><p>Montserrat caps, wide tracking: eyebrows, labels, chips.</p></div>
+          <div><div class="c">You are invited</div><p>Cormorant italic: salutations only.</p></div>
+        </div>
+        <div class="prose" style="margin-top:28px">
+          <ul>
+            <li>Info cards, brand cards, offer cards, map card, lower-third chip, CTA bar and invitation card are fixed components.</li>
+            <li>Cards fade and rise, lines build in one at a time, and presenter and card scenes join with hard cuts.</li>
+            <li>Key text stays out of the top 250 px and bottom 330 px, where social platforms draw their own interface.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skill -->
+    <section class="section">
+      <div class="wrap">
+        <p class="kicker">The skill</p>
+        <h2 class="section-title">The design language, fed into Claude</h2>
+        <div class="prose">
+          <p class="big">The framework lives as a Claude skill. Give Claude a project brief and it follows the same steps and the same style, so the output looks like it came from one studio.</p>
+        </div>
+        <pre class="vf-tree"><b>real-estate-vertical-video/</b>
+├── SKILL.md                     <span class="d"># when to use it, inputs, workflow, scene grammar, QA</span>
+├── references/
+│   ├── design-language.md       <span class="d"># colours, type, components, motion, audio</span>
+│   ├── storyboard-template.md   <span class="d"># fill-in table + the decoded reference ad</span>
+│   └── prompts.md               <span class="d"># presenter, render and voice prompts</span>
+├── assets/overlay-cards.html    <span class="d"># offer + invite cards, text as placeholders</span>
+└── scripts/assemble.sh          <span class="d"># ffmpeg: concat, overlays, audio mix, export</span></pre>
+      </div>
+    </section>
+
+    <!-- Loop -->
+    <section class="section">
+      <div class="wrap">
+        <p class="kicker">After publishing</p>
+        <h2 class="section-title">Measure, then feed it back into the next video</h2>
+        <div class="prose">
+          <ul>
+            <li>I track how the videos and their pages perform in Google Search Console.</li>
+            <li>What it shows about which queries and audiences respond goes back into the brief for the next video.</li>
+            <li>Because the style and structure are fixed, only the message changes between versions, which makes results easier to compare.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Decisions -->
+    <section class="section">
+      <div class="wrap">
+        <p class="kicker">Key decisions</p>
+        <h2 class="section-title">What I chose, and what it cost</h2>
+        <div class="decisions">
+          <div class="decision"><div class="n">01</div><div>
+            <h3>Decode a finished ad, don’t invent a template</h3>
+            <p>The structure comes from an ad that already worked, so the rules reflect real timing and pacing.</p>
+            <p class="tradeoff">Trade-off: it is a house style for real-estate launches. Other categories need their own decoding.</p></div></div>
+          <div class="decision"><div class="n">02</div><div>
+            <h3>Keep facts out of the AI</h3>
+            <p>Numbers, logos, RERA and disclaimers are template text from the brief. AI only makes the presenter and atmosphere.</p>
+            <p class="tradeoff">Trade-off: more setup per video, in exchange for no invented claims, which matters in regulated property marketing.</p></div></div>
+          <div class="decision"><div class="n">03</div><div>
+            <h3>Write the process as a skill, not a document</h3>
+            <p>A skill is executable. A new team member, or I, can run it and get the same structure, instead of reading a guide and improvising.</p>
+            <p class="tradeoff">Trade-off: the skill carries style and process but still needs a human to review the script and the final cut.</p></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- My role -->
+    <section class="section">
+      <div class="wrap">
+        <p class="kicker">My role</p>
+        <h2 class="section-title">What I owned</h2>
+        <div class="prose">
+          <ul>
+            <li>Creating the reference video, end to end</li>
+            <li>Decoding it into a scene grammar and a design language</li>
+            <li>Designing the production flow and writing the Claude skill for the creative team</li>
+            <li>The result: video ads, image creatives and posts produced 4x faster</li>
+            <li>Tracking results in Search Console and improving audiences</li>
+          </ul>
+        </div>
+        <p class="disclaimer">Project name, brands and offer details shown are from a live marketing ad and are indicative, subject to change and T&amp;C. Logos belong to their owners.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap footer">
+    <span>© <span id="year"></span> Kuldeep Jain</span>
+    <a href="../index.html">Back to portfolio ↑</a>
+  </footer>
+
+  <script src="../script.js"></script>
+</body>
+</html>

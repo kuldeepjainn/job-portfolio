@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Case study: a sales &amp; marketing CRM with AI calling and AI agents · Kuldeep Jain</title>
+  <meta name="description" content="How I designed and built, on my own, a real-estate sales and marketing CRM: lead management, ad-spend reporting, AI calling campaigns, landing pages and website AI agents." />
+  <link rel="canonical" href="https://kuldeep-jain.netlify.app/work/crm.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Kuldeep Jain" />
+  <meta property="og:title" content="Case study: a sales &amp; marketing CRM with AI calling and AI agents · Kuldeep Jain" />
+  <meta property="og:description" content="How I designed and built, on my own, a real-estate sales and marketing CRM: lead management, ad-spend reporting, AI calling campaigns, landing pages and website AI agents." />
+  <meta property="og:url" content="https://kuldeep-jain.netlify.app/work/crm.html" />
+  <meta property="og:image" content="https://kuldeep-jain.netlify.app/media/share.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Kuldeep Jain, Technical Product Manager" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../styles.css" />
+  <link rel="stylesheet" href="case.css" />
+  <script>
+    (function () {
+      var saved = localStorage.getItem("theme");
+      var dark = saved ? saved === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+      document.documentElement.setAttribute("data-theme", dark ? "dark" : "light");
+    })();
+  </script>
+</head>
+<body>
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a href="../index.html" class="logo">Kuldeep Jain</a>
+      <nav>
+        <a href="../index.html#impact">Impact</a>
+        <a href="../index.html#case-studies">Case studies</a>
+        <a href="../index.html#work">Work</a>
+        <a href="../index.html#contact" class="nav-cta">Contact</a>
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch light or dark theme">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="wrap case-hero">
+      <a href="../index.html#case-studies" class="back-link">← Back to case studies</a>
+      <p class="eyebrow">Case study · Built solo · Real estate</p>
+      <h1>A sales &amp; marketing CRM, from <em>ad click</em> to booked site visit.</h1>
+      <p class="lede">
+        A real-estate company was running leads through spreadsheets, a third-party CRM and separate ad dashboards, with no view of what each rupee of ad spend turned into.
+        I designed and built an in-house platform on my own: lead management, ad-spend reporting, AI calling campaigns, landing pages and AI agents for the company's websites.
+      </p>
+      <div class="case-meta">
+        <div><span>Role</span><strong>Solo: product, design and build</strong></div>
+        <div><span>Timeline</span><strong>Apr – Oct 2026, live</strong></div>
+        <div><span>Frontend</span><strong>React 19, Vite, Tailwind, Recharts</strong></div>
+        <div><span>Backend</span><strong>Django, PostgreSQL + pgvector, Celery</strong></div>
+      </div>
+      <div class="outcomes">
+        <div class="reveal"><strong class="num">185K</strong><span>lines of code, written alone</span></div>
+        <div class="reveal"><strong>2</strong><span>modules: CRM and AI Agents</span></div>
+        <div class="reveal"><strong class="num">20+</strong><span>feature areas, each permission-gated</span></div>
+        <div class="reveal"><strong>3</strong><span>ad platforms in one report</span></div>
+      </div>
+      <div class="screens-foot" style="margin-top:28px">
+        <p>All 387 screens, redrawn under a fictional brand with fictional data: 277 in the CRM and 110 in AI Agents.</p>
+        <a href="crm-screens.html" class="btn btn-primary">View all 387 screens →</a>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <p class="kicker">The problem</p>
+        <h2 class="section-title">Spend in one place, leads in another, bookings in a third</h2>
+        <div class="prose">
+          <p class="big">Marketing could see clicks and spend. Sales could see leads. Nobody could see which campaign produced a booking.</p>
+          <ul>
+            <li><strong>Ad data lived in three dashboards.</strong> Google Ads, Facebook and Taboola each reported spend and leads differently, so cost per lead by project had to be built by hand.</li>
+            <li><strong>Leads went cold in queues.</strong> Assignment was manual, follow-ups were easy to miss, and large purchased lead lists sat uncalled.</li>
+            <li><strong>Every new channel needed a vendor.</strong> Landing pages, website chat and outbound calling were separate tools with their own logins and data.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <p class="kicker">What I built</p>
+        <h2 class="section-title">Two modules, one login</h2>
+        <div class="feature-grid">
+          <div class="metric"><span>CRM</span><h4>Leads</h4><p>Lead list with an advanced query builder and saved filters, lead detail with a full activity timeline, bulk reassignment, CSV import that runs in the background, and a review queue.</p></div>
+          <div class="metric"><span>CRM</span><h4>AI calling campaigns</h4><p>Outbound campaigns run by an AI voice agent: audience filters or CSV upload, daily runs, pause and resume, caller-number swaps, and call variables pulled back onto each lead.</p></div>
+          <div class="metric"><span>CRM</span><h4>Ads &amp; activity reports</h4><p>Spend, leads and cost per lead across Google, Facebook and Taboola, by project and city, plus site-visit, EOI and booking activity from the sales team.</p></div>
+          <div class="metric"><span>CRM</span><h4>Landing pages &amp; media</h4><p>A landing-page builder with templates, lead-capture forms and developer docs, and a media library that serves images and video to every page.</p></div>
+          <div class="metric"><span>AI Agents</span><h4>Website AI agents</h4><p>Chatbots trained on a site's pages and documents, with skills, a visual flow builder, a project catalog and a copy-paste embed.</p></div>
+          <div class="metric"><span>AI Agents</span><h4>Conversations &amp; agent leads</h4><p>An inbox of every agent chat with flags for review, and the leads agents capture, kept separate from CRM leads and forwarded with delivery tracking.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <p class="kicker">How a lead moves</p>
+        <h2 class="section-title">From ad click to booked visit</h2>
+        <div class="pipeline">
+          <div class="pipe"><span>Capture</span><h4>Ad, landing page or AI agent</h4><p>Every lead arrives with its source, campaign and project.</p></div>
+          <div class="pipe"><span>Route</span><h4>Assign and de-duplicate</h4><p>Rules assign an owner; duplicates go to a review queue.</p></div>
+          <div class="pipe hl"><span>Engage</span><h4>AI call, then a person</h4><p>AI calling qualifies at scale and writes what it learned back to the lead.</p></div>
+          <div class="pipe"><span>Convert</span><h4>Site visit, EOI, booking</h4><p>The sales team logs each step as an activity.</p></div>
+          <div class="pipe hl"><span>Report</span><h4>Spend → booking</h4><p>Ad spend joins to outcomes, by project and city.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <p class="kicker">Key decisions</p>
+        <h2 class="section-title">What I chose, and what it cost</h2>
+        <div class="decisions">
+          <div class="decision"><div class="n">01</div><div>
+            <h3>Permissions per feature, not per page</h3>
+            <p>Each area (leads, AI calling, reports, agents, conversations, catalog and so on) is a separate grant in a role editor. A sales exec, a marketer and a manager each get only the tools they use, and locked modules still show, so people know what exists.</p>
+            <p class="tradeoff">Trade-off: every new screen needs its permission key and route guard on day one.</p>
+          </div></div>
+          <div class="decision"><div class="n">02</div><div>
+            <h3>Keep AI-agent leads out of the CRM's lead table</h3>
+            <p>Leads captured by website agents live in their own table, with their own permission and dashboard, and are forwarded with delivery tracking and retry. Chat captures are noisier than form fills and shouldn't pollute sales data.</p>
+            <p class="tradeoff">Trade-off: two lead views to explain, in exchange for clean CRM numbers.</p>
+          </div></div>
+          <div class="decision"><div class="n">03</div><div>
+            <h3>Render landing-page previews on a separate origin</h3>
+            <p>Templates contain HTML and JavaScript uploaded by users. The live preview runs on its own domain, so a template can never read a signed-in user's session. The editor turns preview off when that isn't configured.</p>
+            <p class="tradeoff">Trade-off: one more host to deploy, for a builder that is safe to open up.</p>
+          </div></div>
+          <div class="decision"><div class="n">04</div><div>
+            <h3>Make AI calling recoverable, not just automatic</h3>
+            <p>Campaigns run daily with per-run pause, resume and retry, and a caller number can be swapped on a live campaign. Earlier I auto-paused on poor number health; I dropped that when it stopped good campaigns, and moved to clear status plus manual controls.</p>
+            <p class="tradeoff">Trade-off: more controls on the detail page, in exchange for no silent stops.</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <p class="kicker">My role</p>
+        <h2 class="section-title">Everything, end to end</h2>
+        <div class="prose">
+          <ul>
+            <li>Product scope and every screen, for sales, marketing, managers and admins</li>
+            <li>The React frontend: about 91,000 lines, responsive down to phone size</li>
+            <li>The Django backend: REST APIs with JWT auth, PostgreSQL with pgvector for agent knowledge, Celery and Redis for imports, calling runs and crawls, and Channels for live chat</li>
+            <li>Integrations: the three ad platforms, LeadSquared hand-off, the AI voice provider and OpenAI</li>
+            <li>Roles and permissions, releases and day-to-day support for the teams using it</li>
+          </ul>
+        </div>
+        <div class="screens-foot">
+          <p>See every screen, from sign-in to the AI flow builder.</p>
+          <a href="crm-screens.html" class="btn btn-primary">View all 387 screens →</a>
+        </div>
+        <p class="disclaimer">Names, projects, figures and screens on this page are fictional and redrawn for illustration. No employer data is shown.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap footer">
+    <span>© <span id="year"></span> Kuldeep Jain</span>
+    <a href="../index.html">Back to portfolio ↑</a>
+  </footer>
+
+  <script src="../script.js"></script>
+</body>
+</html>
